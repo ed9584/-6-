@@ -1,0 +1,444 @@
+/* ==========================================
+   1. 전역 폰트 및 기본 텍스트 설정
+========================================== */
+.root {
+    -fx-font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+    -fx-font-size: 14.5px;
+    -fx-text-fill: #202124; /* 너무 진하지 않은 부드러운 다크 그레이 */
+    -fx-font-smoothing-type: lcd; /* 글씨 외곽선을 부드럽게 */
+}
+
+/* ==========================================
+   2. 배경 및 레이아웃
+========================================== */
+/* 전체 배경 (눈이 편안한 아주 연한 회색) */
+.bg-pane {
+    -fx-background-color: #f5f7fa;
+}
+
+/* 타이틀 라벨 (네이비 컬러 포인트) */
+.title-label {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a237e; /* 동의대 네이비 */
+    -fx-padding: 0 0 15 0;
+}
+
+/* 카드 UI (순백색 바탕, 부드러운 그림자, 둥근 모서리) */
+.card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 16px;
+    -fx-padding: 30px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.06), 20, 0, 0, 8);
+}
+
+/* ==========================================
+   3. 입력 폼 (TextField, PasswordField, TextArea)
+========================================== */
+.text-field, .password-field, .text-area {
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 8px;
+    -fx-border-color: #dee2e6;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 10px 12px;
+    -fx-prompt-text-fill: #adb5bd;
+}
+
+/* 폼에 마우스 커서를 클릭해서 입력 중(Focus)일 때의 빛나는 효과 */
+.text-field:focused, .password-field:focused, .text-area:focused {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #1a237e;
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(three-pass-box, rgba(26, 35, 126, 0.15), 8, 0, 0, 0);
+}
+
+/* 콤보박스 (드롭다운) */
+.combo-box {
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 8px;
+    -fx-border-color: #dee2e6;
+    -fx-border-radius: 8px;
+}
+.combo-box:focused {
+    -fx-border-color: #1a237e;
+    -fx-background-color: #ffffff;
+}
+
+/* ==========================================
+   4. 버튼 스타일 (Button)
+========================================== */
+/* 주요 액션 버튼 (로그인, 제출, 공감 등) */
+.primary-btn {
+    -fx-background-color: #1a237e;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px 20px;
+    -fx-cursor: hand;
+}
+.primary-btn:hover {
+    -fx-background-color: #283593; /* 마우스 올렸을 때 살짝 밝아짐 */
+}
+.primary-btn:pressed {
+    -fx-background-color: #121858; /* 클릭할 때 진해짐 */
+}
+
+/* 보조 액션 버튼 (취소, 로그아웃, 상세보기 등) */
+.secondary-btn {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #495057;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-border-color: #ced4da;
+    -fx-border-radius: 8px;
+    -fx-padding: 12px 20px;
+    -fx-cursor: hand;
+}
+.secondary-btn:hover {
+    -fx-background-color: #f1f3f5;
+    -fx-text-fill: #212529;
+}
+.secondary-btn:pressed {
+    -fx-background-color: #e9ecef;
+}
+
+/* ==========================================
+   5. 탭 메뉴 (TabPane)
+========================================== */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: transparent;
+}
+.tab-pane .tab {
+    -fx-background-color: #e9ecef;
+    -fx-background-radius: 8px 8px 0 0;
+    -fx-padding: 8px 25px;
+    -fx-cursor: hand;
+}
+.tab-pane .tab:selected {
+    -fx-background-color: #ffffff;
+}
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #868e96;
+    -fx-font-weight: bold;
+}
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #1a237e; /* 선택된 탭은 네이비 컬러로 강조 */
+}
+
+/* ==========================================
+   6. 게시판 표 (TableView)
+========================================== */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #dee2e6;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+/* 표 상단 제목 줄 */
+.table-view .column-header-background {
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 8px 8px 0 0;
+}
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 45px;
+    -fx-border-width: 0 0 1px 0;
+    -fx-border-color: #dee2e6;
+}
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #495057;
+    -fx-alignment: center;
+}
+
+/* ★ 셀 내부의 기본 테두리(세로선) 완전 제거 및 글자 중앙 정렬 */
+.table-view .table-cell {
+    -fx-border-color: transparent;
+    -fx-alignment: center; /* 데이터 중앙 정렬 추가 */
+}
+
+/* 표 내부 행(Row) */
+.table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-width: 0 0 1px 0;
+    -fx-border-color: #f1f3f5;
+    -fx-cell-size: 40px;
+}
+.table-row-cell:odd {
+    -fx-background-color: #fcfcfc;
+}
+
+/* ★ 행을 클릭해서 선택했을 때의 디자인*/
+.table-row-cell:selected {
+    -fx-background-color: #e8eaf6; /* 연한 네이비 배경 */
+    -fx-border-color: #1a237e;     /* 진한 네이비 전체 테두리 */
+    -fx-border-width: 2px;         /* 두께 2px로 눈에 띄게 */
+    -fx-border-radius: 2px;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: #1a237e;
+    -fx-font-weight: bold;
+}
+
+/* 일반 셀의 글자색을 항상 어두운 색으로 고정 */
+.table-view .table-cell {
+    -fx-text-fill: #222222;
+}
+
+/* 테이블이 클릭(포커스)되어도 일반 행 글자색이 흰색으로 변하지 않게 고정 */
+.table-view:focused .table-row-cell:filled .table-cell {
+    -fx-text-fill: #222222;
+}
+
+/* 선택된 행의 배경색과 글자색 명시 */
+.table-view .table-row-cell:filled:selected,
+.table-view:focused .table-row-cell:filled:selected {
+    -fx-background-color: #e8eaf6;
+}
+
+.table-view .table-row-cell:filled:selected .table-cell,
+.table-view:focused .table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: #1a237e;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:read {
+    -fx-background-color: #eceff1;
+}
+
+.table-row-cell:read:selected,
+.table-view:focused .table-row-cell:read:selected {
+    -fx-background-color: #e8eaf6;
+}
+
+.notification-banner {
+    -fx-padding: 12px 16px;
+    -fx-background-radius: 8px;
+    -fx-font-weight: bold;
+}
+
+.toolbar {
+    -fx-padding: 8px 22px 8px 12px;
+}
+
+.theme-toggle-btn,
+.round-icon-btn {
+    -fx-font-size: 21px;
+    -fx-padding: 0;
+    -fx-background-radius: 50%;
+    -fx-border-radius: 50%;
+}
+
+.urgent-banner {
+    -fx-background-color: #fff3cd;
+    -fx-text-fill: #7a4b00;
+}
+
+.error-banner {
+    -fx-background-color: #f8d7da;
+    -fx-text-fill: #842029;
+}
+
+.detail-section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1a237e;
+}
+
+.detail-text-area {
+    -fx-font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #202124;
+    -fx-control-inner-background: #f8f9fa;
+}
+
+.detail-text-area .content {
+    -fx-background-color: #f8f9fa;
+}
+
+.detail-text-area:focused {
+    -fx-effect: none;
+}
+
+.saved-answer,
+.saved-answer .content {
+    -fx-control-inner-background: #edf7ed;
+    -fx-background-color: #edf7ed;
+}
+
+.pending-answer,
+.pending-answer .content {
+    -fx-control-inner-background: #f1f3f5;
+    -fx-background-color: #f1f3f5;
+    -fx-text-fill: #6c757d;
+}
+
+.dark-mode {
+    -fx-base: #2b2b2b;
+    -fx-background: #202124;
+    -fx-control-inner-background: #303134;
+    -fx-text-fill: #e8eaed;
+    -fx-background-color: #202124;
+}
+
+.dark-mode .bg-pane,
+.dark-mode .tab-content-area {
+    -fx-background-color: #202124;
+}
+
+.dark-mode .label,
+.dark-mode .check-box,
+.dark-mode .radio-button {
+    -fx-text-fill: #e8eaed;
+}
+
+.dark-mode .title-label {
+    -fx-text-fill: #c5cae9;
+}
+
+.dark-mode .detail-section-title {
+    -fx-text-fill: #c5cae9;
+}
+
+.dark-mode .detail-text-area {
+    -fx-control-inner-background: #303134;
+    -fx-text-fill: #e8eaed;
+}
+
+.dark-mode .detail-text-area .content {
+    -fx-background-color: #303134;
+}
+
+.dark-mode .saved-answer,
+.dark-mode .saved-answer .content {
+    -fx-control-inner-background: #263b2b;
+    -fx-background-color: #263b2b;
+}
+
+.dark-mode .pending-answer,
+.dark-mode .pending-answer .content {
+    -fx-control-inner-background: #303134;
+    -fx-background-color: #303134;
+    -fx-text-fill: #bdc1c6;
+}
+
+.dark-mode .card {
+    -fx-background-color: #2b2d31;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.3), 20, 0, 0, 8);
+}
+
+.dark-mode .text-field,
+.dark-mode .password-field,
+.dark-mode .text-area,
+.dark-mode .combo-box {
+    -fx-background-color: #303134;
+    -fx-control-inner-background: #303134;
+    -fx-text-fill: #e8eaed;
+    -fx-prompt-text-fill: #9aa0a6;
+    -fx-border-color: #5f6368;
+}
+
+.dark-mode .text-area .content {
+    -fx-background-color: #303134;
+}
+
+.dark-mode .secondary-btn {
+    -fx-background-color: #35363a;
+    -fx-text-fill: #e8eaed;
+    -fx-border-color: #5f6368;
+}
+
+.dark-mode .secondary-btn:hover {
+    -fx-background-color: #45464a;
+    -fx-text-fill: #ffffff;
+}
+
+.dark-mode .tab-pane .tab {
+    -fx-background-color: #303134;
+}
+
+.dark-mode .tab-pane .tab:selected {
+    -fx-background-color: #2b2d31;
+}
+
+.dark-mode .tab-pane .tab .tab-label {
+    -fx-text-fill: #bdc1c6;
+}
+
+.dark-mode .tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #c5cae9;
+}
+
+.dark-mode .table-view {
+    -fx-background-color: #202124;
+    -fx-border-color: #5f6368;
+}
+
+.dark-mode .table-view .column-header-background,
+.dark-mode .table-view .column-header,
+.dark-mode .table-view .filler {
+    -fx-background-color: #303134;
+    -fx-border-color: #5f6368;
+}
+
+.dark-mode .table-view .column-header .label {
+    -fx-text-fill: #e8eaed;
+}
+
+.dark-mode .table-row-cell {
+    -fx-background-color: #292a2d;
+    -fx-border-color: #3c4043;
+}
+
+.dark-mode .table-row-cell:odd {
+    -fx-background-color: #242528;
+}
+
+.dark-mode .table-view .table-cell,
+.dark-mode .table-view:focused .table-row-cell:filled .table-cell {
+    -fx-text-fill: #e8eaed;
+}
+
+.dark-mode .table-view:focused .table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: #e8eaf6;
+}
+
+.dark-mode .table-row-cell:read {
+    -fx-background-color: #3b3d40;
+}
+
+.dark-mode .table-row-cell:selected,
+.dark-mode .table-row-cell:read:selected {
+    -fx-background-color: #39436e;
+}
+
+.dark-mode .table-view:focused .table-row-cell:filled:selected,
+.dark-mode .table-view .table-row-cell:filled:selected {
+    -fx-background-color: #39436e;
+    -fx-border-color: #7986cb;
+}
+
+.dark-mode .table-row-cell:selected .text,
+.dark-mode .table-row-cell:selected .table-cell {
+    -fx-fill: #e8eaf6;
+    -fx-text-fill: #e8eaf6;
+}
+
+.dark-mode .urgent-banner {
+    -fx-background-color: #4a3512;
+    -fx-text-fill: #ffe08a;
+}
+
+.dark-mode .error-banner {
+    -fx-background-color: #4a2428;
+    -fx-text-fill: #ffb4ab;
+}
+
+.dark-mode .list-cell,
+.dark-mode .combo-box .list-cell {
+    -fx-text-fill: #e8eaed;
+    -fx-background-color: #303134;
+}
